@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff6d9">
+<title>OPENN MO ANGEL</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 22px 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fff9e9, #f6e9bd, #fffdf5);
+    background-size: 200% 200%; animation: bgmove 12s ease infinite alternate;
+    color: #514629; font-family: Arial, sans-serif; overflow-x: hidden;
+  }
+  @keyframes bgmove { to { background-position: 100% 60%; } }
+  .card {
+    width: 100%; max-width: 560px; min-height: 390px;
+    padding: 38px 30px; border: 1px solid #eadba9; border-radius: 20px;
+    background: rgba(255,253,246,.96); text-align: center;
+    box-shadow: 0 14px 38px rgba(93,75,25,.10);
+    animation: appear .8s ease both; position: relative; z-index: 2;
+  }
+  @keyframes appear { from {opacity:0; transform:translateY(18px) scale(.98)} to {opacity:1; transform:none} }
+  .page { display: none; }
+  .page.active { display: block; animation: pageIn .65s ease both; }
+  @keyframes pageIn { from {opacity:0; transform:translateY(14px)} to {opacity:1; transform:none} }
+  .decor { font-size: 22px; letter-spacing: 10px; margin: 4px 0 24px; }
+  .decor span { display:inline-block; animation: bob 2.8s ease-in-out infinite; }
+  .decor span:nth-child(2) { animation-delay:.4s; }
+  .decor span:nth-child(3) { animation-delay:.8s; }
+  @keyframes bob { 50% { transform:translateY(-8px) rotate(5deg); } }
+  h1 { color:#8a681e; font: 500 clamp(29px,6vw,39px)/1.2 Georgia,serif; margin:0 0 18px; }
+  .question {
+    min-height: 66px; margin: 0 auto 22px; max-width: 430px;
+    color:#5b5037; font: 18px/1.65 Georgia,serif;
+  }
+  .type-cursor::after { content:""; display:inline-block; height:1em; border-right:2px solid #b58a2a; margin-left:3px; vertical-align:-2px; animation: blink .75s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .answer {
+    display:none; color:#8a681e; font: 500 22px/1.5 Georgia,serif;
+    margin: 18px 0 8px; animation: answerPop .55s ease both;
+  }
+  .answer.show { display:block; }
+  @keyframes answerPop { from {opacity:0; transform:scale(.88)} to {opacity:1; transform:scale(1)} }
+  .laugh { display:block; margin-top:8px; font:bold 16px Arial,sans-serif; letter-spacing:2px; }
+  button {
+    border:0; border-radius:999px; background:#c6a13f; color:#fffdf6;
+    padding:13px 27px; font:600 14px Arial,sans-serif; cursor:pointer;
+    box-shadow:0 5px 14px rgba(151,117,35,.18);
+    transition:transform .2s, background .2s; margin:8px 5px 0;
+  }
+  button:hover { background:#a9842e; transform:translateY(-2px); }
+  button:active { transform:scale(.97); }
+  button:focus-visible { outline:3px solid #8a681e; outline-offset:3px; }
+  .hidden { display:none !important; }
+  .letter { text-align:left; }
+  .letter h2 { text-align:center; color:#8a681e; font:500 28px Georgia,serif; margin:0 0 24px; }
+  .letter-body { color:#514b3c; font:15px/1.9 Arial,sans-serif; white-space:pre-wrap; min-height:180px; }
+  .letter-body::after { content:""; display:inline-block; height:1em; border-right:2px solid #b58a2a; margin-left:2px; vertical-align:-2px; animation:blink .75s steps(1) infinite; }
+  .letter-body.done::after { display:none; }
+  .from { text-align:center; color:#8a681e; margin-top:24px; font:italic 19px Georgia,serif; opacity:0; transition:opacity .7s; }
+  .from.show { opacity:1; }
+  .letter-decor { text-align:center; margin-top:20px; font-size:19px; letter-spacing:5px; }
+  .spark { position:fixed; z-index:1; color:#b58a2a77; pointer-events:none; animation:twinkle 7s ease-in-out infinite; }
+  .s1 {left:8%;top:16%}.s2 {right:9%;top:24%;animation-delay:2s}.s3 {left:12%;bottom:14%;animation-delay:3s}.s4 {right:12%;bottom:15%;animation-delay:1s}
+  @keyframes twinkle { 0%,100%{opacity:0;transform:translateY(8px) rotate(0)} 35%,65%{opacity:.85;transform:translateY(-12px) rotate(35deg)} }
+  @media(max-width:420px) { .card{padding:32px 21px;min-height:370px}.question{font-size:17px}.letter-body{font-size:14px} }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+  <span class="spark s1">✦</span><span class="spark s2">✧</span>
+  <span class="spark s3">✦</span><span class="spark s4">✧</span>
+
+  <main class="card">
+    <section class="page active" id="jokePage">
+      <div class="decor"><span>☀️</span><span>✨</span><span>🌻</span></div>
+      <h1>May joke ako!</h1>
+      <p class="question type-cursor" id="question"></p>
+      <button id="answerButton" class="hidden" onclick="revealAnswer()">ANO?</button>
+      <div class="answer" id="answer">
+        Edi <strong>PANDUCK!</strong> 🐼🦆
+        <span class="laugh">HAHAHAHAHA!</span>
+      </div>
+      <button id="nextButton" class="hidden" onclick="showLetter()">Next page →</button>
+    </section>
+
+    <section class="page letter" id="letterPage">
+      <div class="decor" style="text-align:center"><span>🌻</span><span>✨</span><span>💛</span></div>
+      <h2>Happy Birthday, Angel!</h2>
+      <div class="letter-body" id="letterText"></div>
+      <div class="from" id="fromLine">From, Rayven 💛</div>
+      <div class="letter-decor">🧋 🍟 🍔 🍎 🥑 🌻</div>
+    </section>
+  </main>
+
+<script>
+const questionText = "Anong tawag sa pinag samang panda at duck?";
+const letterText = `Happy Birthday, Angel! sabi sayo babatiin kita ng 12 am eh haha 😉💛🌻
+
+I hope you enjoy your special day! Sana maging masaya ka palagi and sana matupad lahat ng wishes mo. I wish you good health, more blessings, and happiness.
+
+Gusto ko lang sabihin na I'm glad na nakilala kita. Kahit hindi tayo lagi nag-uusap at sa chat lang tayo nagkakausap, I'm still happy na nakilala kita. Kahit simpleng conversation lang natin, somehow, napapasaya mo ako basta gets mona un haha
+
+Enjoy your birthday, Angel! Don't forget to smile and take care of yourself always. You deserve all the good things in life. Happy birthday ulitsss pandak 😝`;
+
+const questionEl = document.getElementById("question");
+const answerButton = document.getElementById("answerButton");
+let questionIndex = 0;
+
+function typeQuestion() {
+  if (questionIndex < questionText.length) {
+    questionEl.textContent += questionText.charAt(questionIndex++);
+    setTimeout(typeQuestion, 58);
+  } else {
+    questionEl.classList.remove("type-cursor");
+    answerButton.classList.remove("hidden");
+  }
+}
+window.addEventListener("load", () => setTimeout(typeQuestion, 500));
+
+function revealAnswer() {
+  document.getElementById("answer").classList.add("show");
+  answerButton.classList.add("hidden");
+  document.getElementById("nextButton").classList.remove("hidden");
+}
+
+function showLetter() {
+  document.getElementById("jokePage").classList.remove("active");
+  document.getElementById("letterPage").classList.add("active");
+  typeLetter();
+}
+
+function typeLetter() {
+  const target = document.getElementById("letterText");
+  const from = document.getElementById("fromLine");
+  let i = 0;
+  function tick() {
+    if (i < letterText.length) {
+      target.textContent += letterText.charAt(i++);
+      setTimeout(tick, letterText.charAt(i-1) === "\n" ? 220 : 24);
+    } else {
+      target.classList.add("done");
+      from.classList.add("show");
+    }
+  }
+  tick();
+}
+</script>
+</body>
+</html>
